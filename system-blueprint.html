@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phoolrani Saree | Product & System Blueprint</title>
+  <style>
+    :root{--wine:#86183b;--red:#bd1748;--gold:#c89a47;--ink:#282124;--muted:#6d6667;--paper:#fffdfa;--line:#e7ddd5;--cream:#f7f0e8;--blue:#dcecff;--green:#def0e4;--violet:#ece4fa;--orange:#fce8d4}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#eee9e3;font:10pt/1.48 Arial,Helvetica,sans-serif}
+    h1,h2,h3{font-family:Georgia,"Times New Roman",serif}h1{font-size:35pt;line-height:1.04;margin:0 0 15px}h2{font-size:22pt;line-height:1.12;margin:0 0 10px}h3{font-size:12pt;margin:0 0 7px}p{margin:5px 0 10px}.muted{color:var(--muted)}.red{color:var(--red)}.gold{color:#94702f}.small{font-size:8pt}.tiny{font-size:7pt}.kicker{color:var(--red);font-size:8pt;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+    .toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:12px;padding:12px;background:#282124;color:white}.toolbar button,.toolbar a{border:1px solid #e6d3ac;background:#c89a47;color:#241a18;padding:9px 16px;font-weight:bold;text-decoration:none;cursor:pointer}
+    .page{position:relative;width:210mm;min-height:297mm;margin:16px auto;padding:16mm 16mm 17mm;background:var(--paper);box-shadow:0 4px 24px #251d1d1c;overflow:hidden;page-break-after:always}.page:last-child{page-break-after:auto}
+    .page-number{position:absolute;right:16mm;bottom:8mm;color:#8f8481;font-size:8pt}.running{position:absolute;top:8mm;left:16mm;right:16mm;display:flex;justify-content:space-between;color:#8e7c72;font-size:7pt;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:4px}
+    .cover{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(142deg,#fffdfa 0%,#fbf2e5 70%,#f7e5df 100%)}
+    .cover-mark{width:55px;height:55px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;font-size:30px;color:var(--red);background:#fffaf0}
+    .cover-title{max-width:640px;margin-top:55px}.cover-title h1 span{display:block;color:var(--wine)}.cover-title p{max-width:570px;color:#625657;font-size:13pt}
+    .cover-image{height:92mm;position:relative;overflow:hidden;border:1px solid #e0d1bf;background:linear-gradient(120deg,#f6e5c4,#f8f2e9);display:flex;align-items:center;justify-content:center}
+    .cover-image img{width:100%;height:100%;object-fit:cover}.cover-image .image-caption{position:absolute;bottom:10px;left:12px;padding:5px 9px;background:#fffdfaee;color:#4b3b37;font-size:7pt}
+    .cover-meta{display:flex;justify-content:space-between;align-items:end;border-top:1px solid #d6c6b8;padding-top:12px;color:#695c59;font-size:8pt}
+    .notice{border-left:3px solid var(--gold);padding:10px 12px;background:#fbf5e9;color:#504647;font-size:8.5pt;margin:12px 0}
+    .callout-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:12px}.callout{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start;font-size:8pt}.num{width:21px;height:21px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:white;font-size:8pt;font-weight:bold}
+    .swatches{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.swatch{width:86px}.swatch i{display:block;height:35px;border:1px solid #0001}.swatch b{display:block;margin-top:4px;font-size:7pt}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.card{padding:11px 12px;border:1px solid var(--line);background:#fff}.card h3{margin-bottom:5px}.card p,.card li{font-size:8pt;color:#5f5556}.card ul{margin:5px 0;padding-left:16px}
+    .table{width:100%;border-collapse:collapse;font-size:7.6pt}.table th{padding:8px;background:#f2e8de;text-align:left;color:#49383a}.table td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}.table tr:nth-child(even) td{background:#fffcf8}
+    .sitemap{display:grid;gap:8px;padding:14px;border:1px solid var(--line);background:#fff}.site-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.site-node{min-width:100px;padding:7px 9px;border:1px solid #d9c6a9;background:#fff9ed;text-align:center;font-size:7.5pt}.site-node.primary{background:#f8e6e9;border-color:#dfa5b2;color:#791333;font-weight:bold}.site-arrow{display:flex;justify-content:center;color:#ab8c50;font-size:14pt;line-height:1}
+    .flow{display:flex;align-items:stretch;gap:5px;margin:14px 0}.flow div{flex:1;padding:9px 5px;border:1px solid var(--line);background:#fff;text-align:center;font-size:7pt}.flow b{display:block;margin-bottom:3px;color:var(--wine);font-size:7.4pt}.flow .arrow{flex:0 0 12px;align-self:center;border:0;background:transparent;color:var(--gold);font-size:14pt}
+    .wire-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wire-card{min-height:43mm;padding:9px;border:1px solid var(--line);background:white}.wire-card h3{font-size:10pt}.wire{height:27mm;display:grid;gap:3px;padding:4px;border:1px solid #9a8f89;background:#fff}.w-header,.w-hero,.w-block,.w-footer,.w-item,.w-row{border:1px solid #c7bcb4;background:#f7f3ed}.w-header{height:4mm}.w-hero{height:10mm;background:#f3e5d7}.w-block{height:5mm}.w-row{height:4mm}.w-footer{height:3mm;background:#342729}.w-products{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.w-products i{display:block;height:15mm;border:1px solid #ccbfb2;background:#f4e9dc}.w-columns{display:grid;grid-template-columns:1fr 1fr;gap:3px}.w-columns i{height:21mm;border:1px solid #ccbfb2;background:#f5eee7}.wire-caption{display:flex;justify-content:space-between;margin-top:4px;color:#73686a;font-size:6.5pt}
+    .arch{width:100%;height:190mm;border:1px solid #e4dad1;background:#fff}.arch text{font-family:Arial,sans-serif;fill:#282124}.arch .label{font-size:11px;font-weight:bold}.arch .sub{font-size:9px;fill:#5f5658}.arch .boundary{fill:none;stroke:#977e61;stroke-dasharray:6 5;stroke-width:1.3}.arch .arrow{fill:none;stroke:#75665f;stroke-width:1.5;marker-end:url(#arrow)}.arch .arrow-secure{stroke:#b12450;stroke-dasharray:4 3;marker-end:url(#arrowRed)}
+    .legend{display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:8px;font-size:7pt}.legend span::before{display:inline-block;width:10px;height:10px;margin-right:5px;border:1px solid #9b8c81;vertical-align:-1px;content:""}
+    .stage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:15px 0}.stage{position:relative;min-height:62px;padding:10px 8px;border-top:3px solid var(--gold);background:#f7f1e8}.stage b{display:block;margin:4px 0;font:10pt Georgia}.stage span{font-size:7pt;color:var(--muted)}
+    .layer{display:grid;grid-template-columns:32mm 1fr;gap:10px;margin:7px 0}.layer b{padding:8px;background:var(--wine);color:white;font-size:8pt}.layer div{padding:8px;border:1px solid var(--line);background:white;font-size:8pt}
+    .wire-note{font-size:7pt;color:var(--muted);margin:7px 0 12px}
+    @page{size:A4 portrait;margin:0}
+    @media print{body{background:white}.toolbar{display:none}.page{width:210mm;height:297mm;min-height:297mm;margin:0;padding:16mm 16mm 17mm;box-shadow:none}.cover{height:297mm}.page:last-child{page-break-after:auto}}
+    @media(max-width:850px){.page{width:100%;min-height:0;margin:0 auto 12px;padding:38px 24px 48px}.running{top:14px;left:24px;right:24px}.page-number{right:24px;bottom:16px}.arch{height:140mm}.wire-card{min-height:44mm}}
+  </style>
+</head>
+<body>
+  <div class="toolbar"><button onclick="window.print()">Print / Save as PDF</button><a href="./index.html#/home">Open the storefront demo</a></div>
+
+  <section class="page cover">
+    <div><div class="cover-mark">❀</div><p class="kicker" style="margin-top:24px">Digital commerce · Product blueprint · System design</p>
+      <div class="cover-title"><h1>Phoolrani Saree<span>Storefront & system blueprint</span></h1><p>A grounded recreation plan—from public-facing brand experience to an explicitly proposed, secure commerce platform.</p></div>
+      <div class="notice"><b>Scope & evidence.</b> Reference facts in this report come from publicly visible pages inspected on 28 November 2026. A user-supplied screenshot attachment was not available in the workspace. The original site's private services, database, hosting and integrations are unknown; all architecture herein is a proposal, not a claim about their current system.</div>
+    </div>
+    <div>
+      <div class="cover-image"><img src="https://phoolranisaree.com/P5.png" alt="Public Phoolrani Saree campaign image" onerror="this.style.display='none'"><span class="image-caption">Public homepage campaign artwork · source: phoolranisaree.com/P5.png</span></div>
+      <div class="cover-meta"><span>Prepared as an implementation and client handover blueprint</span><span>28 NOVEMBER 2026</span></div>
+    </div>
+    <div class="page-number">01</div>
+  </section>
+
+  <section class="page">
+    <div class="running"><span>Phoolrani Saree · Reference audit</span><span>01 — Public observations</span></div>
+    <p class="kicker">01 · What can be verified</p><h2>Reference analysis</h2>
+    <p class="muted">The live site presents a Pune saree retailer with a direct-to-customer storefront and an in-person showroom. The visual system is celebratory, retail-forward and rooted in traditional Indian fashion.</p>
+    <h3 style="margin-top:15px">Annotated reference layout · numbered component map</h3>
+    <div style="position:relative;min-height:88mm;padding:10mm 9mm 7mm;border:1px solid #d5c6b6;background:#faf5eb">
+      <div style="height:8mm;display:flex;align-items:center;justify-content:space-between;padding:0 9px;background:#bd1748;color:white;font-size:7pt"><span>साड्यांची महाराणी...फुलराणी</span><b>FREE SHIPPING ALL OVER INDIA</b><span>INDIA · INR</span></div>
+      <div style="height:15mm;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid #e2d9ce;background:white;color:#513f42;font-size:8pt"><b style="color:#94183c;font:14pt Georgia">❀ Phoolrani Saree</b><span>HOME　 PRODUCTS　 CATEGORY　 BLOG　 GALLERY　 ABOUT　 CONTACT</span><span>⌕　♡　♙　♧</span></div>
+      <div style="height:53mm;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 22px;background:linear-gradient(110deg,#5d2924aa,#a57b56aa),url('https://phoolranisaree.com/P5.png') center/cover;color:white">
+        <div><small style="letter-spacing:2px">TRADITIONAL WEAVES · PUNE</small><h3 style="font:23pt Georgia;margin:8px 0">A drape for every<br>occasion.</h3><span style="display:inline-block;padding:6px 12px;background:#c89a47;color:#241a18;font-size:7pt">DISCOVER THE COLLECTION →</span></div>
+        <div style="height:38mm;border:1px solid #fff9;background:#fff1;display:grid;place-items:center;font:20pt Georgia">Campaign image</div>
+      </div>
+      <div style="height:10mm;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;background:white;text-align:center;font-size:7pt">✧ Free shipping　　❖ Handpicked styles　　♡ Personal service　　♧ Easy assistance</div>
+      <div style="height:8mm;padding:5px 7px;color:#4a3136;font:12pt Georgia">Shop by collection　　　Designer　 Kathpadar　 Cotton　 Printed</div>
+      <span class="num" style="position:absolute;top:5mm;left:3mm">1</span><span class="num" style="position:absolute;top:17mm;left:3mm">2</span><span class="num" style="position:absolute;top:35mm;right:7mm">3</span><span class="num" style="position:absolute;top:77mm;left:3mm">4</span><span class="num" style="position:absolute;bottom:8mm;right:7mm">5</span>
+    </div>
+    <div class="callout-grid">
+      <div class="callout"><span class="num">1</span><span><b>Announcement:</b> the live site promotes “Free Shipping All Over India”; a Marathi brand line also appears.</span></div>
+      <div class="callout"><span class="num">2</span><span><b>Header:</b> logo, Home / Products / Category / Blog / Gallery / About / Contact, search, wishlist, account and bag.</span></div>
+      <div class="callout"><span class="num">3</span><span><b>Campaign hero:</b> traditional campaign art and Marathi brand expression anchor the homepage.</span></div>
+      <div class="callout"><span class="num">4</span><span><b>Discovery:</b> category cards precede live-special, best-seller, new-arrival and premium product groups.</span></div>
+      <div class="callout"><span class="num">5</span><span><b>Assurance & service:</b> shipping, quality claims, a Pune showroom, contact links and social channels.</span></div>
+    </div>
+    <p class="wire-note">This numbered map is an annotated layout reconstruction from the live public homepage, not a pixel capture. The campaign artwork above is a public page asset; all private assets remain the business's property.</p>
+    <div class="page-number">02</div>
+  </section>
+
+  <section class="page">
+    <div class="running"><span>Phoolrani Saree · Reference audit</span><span>02 — Brand & audience</span></div>
+    <p class="kicker">02 · Identity & customers</p><h2>Business, audience & visual language</h2>
+    <div class="two-col">
+      <div class="card"><h3>Business overview · observed</h3><p>The public site sells traditional and contemporary sarees, promotes in-store shopping and lists an Alandi/Pune showroom, telephone number and email. Product categories include designer, Kathpadar, cotton, printed sarees and dress.</p></div>
+      <div class="card"><h3>Primary audience · inferred</h3><ul><li>Indian shoppers buying festive, bridal, family-event and everyday drapes.</li><li>Customers comparing style, price, fabric and availability.</li><li>Local customers who want personal showroom service.</li><li>Gift buyers seeking delivery across India.</li></ul></div>
+    </div>
+    <h3 style="margin-top:16px">Brand cues seen in the public interface</h3>
+    <div class="swatches">
+      <div class="swatch"><i style="background:#bd1748"></i><b>Crimson · #BD1748</b></div><div class="swatch"><i style="background:#8f173d"></i><b>Wine · #8F173D</b></div><div class="swatch"><i style="background:#c99a47"></i><b>Royal gold · #C99A47</b></div><div class="swatch"><i style="background:#fffdfa"></i><b>Ivory · #FFFDFA</b></div><div class="swatch"><i style="background:#271d20"></i><b>Deep ink · #271D20</b></div>
+    </div>
+    <div class="two-col">
+      <div class="card"><h3>Typography & tone</h3><p>Observed interface uses a compact all-caps navigation and prominent Marathi copy/branding. This recreation pairs an elegant serif display face with a readable sans-serif UI. The intended voice is warm, celebratory and service-oriented.</p></div>
+      <div class="card"><h3>Customer promise shown publicly</h3><p>The gallery describes free shipping, assured quality, 100% purchase protection, a best-price promise and secure payment. These are attributed to the public site, not independently verified guarantees of this prototype.</p></div>
+    </div>
+    <h3 style="margin-top:17px">Analysis dimensions & quality opportunities</h3>
+    <table class="table"><thead><tr><th>Area</th><th>Public observation</th><th>Recreation / improvement</th></tr></thead><tbody>
+      <tr><td>Navigation</td><td>Home, Products, Category, Blog, Gallery, About, Contact; utility actions include Search, Wishlist, Account, Bag.</td><td>Keep primary categories clear; add keyboard-accessible mega menu and mobile drawer in production.</td></tr>
+      <tr><td>UI & brand</td><td>Crimson top bar, logo, campaign artwork, category and product cards, social floating links.</td><td>Consistent spacing, responsive type, accessible focus and reduced-motion support.</td></tr>
+      <tr><td>Commerce</td><td>Catalog controls visibly include category, price, collection badges and sort. Shipping policy states 2–3 working-day dispatch and 3–10 working-day delivery.</td><td>Verified stock, transparent total/ETA, return terms, resilient checkout and confirmation states.</td></tr>
+      <tr><td>SEO & performance</td><td>Public pages are client-rendered; visible product imagery and titles suggest crawlable catalog intent.</td><td>SSR/SSG, unique metadata, canonical URLs, Product/Organization schema, responsive AVIF/WebP and lazy below-fold images.</td></tr>
+      <tr><td>Accessibility</td><td>Only a visual/interface review was made; a full assistive-technology audit is not claimed.</td><td>WCAG 2.2 AA audit, meaningful alt text, keyboard order, visible focus, contrast and form errors.</td></tr>
+    </tbody></table>
+    <div class="page-number">03</div>
+  </section>
+
+  <section class="page">
+    <div class="running"><span>Phoolrani Saree · Route audit</span><span>03 — Page-by-page evidence</span></div>
+    <p class="kicker">03 · Page-by-page evidence</p><h2>Public routes & inspection coverage</h2>
+    <p class="wire-note">Route availability is not the same as behaviour verification. Rows distinguish what was read in the public interface from links or workflows that could not be confirmed during inspection.</p>
+    <table class="table" style="font-size:7pt"><thead><tr><th style="width:22%">Page / route</th><th style="width:35%">Evidence observed</th><th>Assessment & recreation stance</th></tr></thead><tbody>
+      <tr><td>Homepage · /</td><td>Loaded; announcement, campaign banner, header, categories, collections, benefits and social links.</td><td>Observed UI; recreated with a responsive campaign-led landing page.</td></tr>
+      <tr><td>Products · /products</td><td>Loaded; collection badges, category filters, price bands, search input, sorting and product cards.</td><td>Observed controls; sample product data only in the prototype.</td></tr>
+      <tr><td>Categories · /categories</td><td>Public navigation link found.</td><td>Route behaviour/content not independently inspected; category browse is inferred and recreated.</td></tr>
+      <tr><td>Product details</td><td>Product cards and “Buy Now” / “Add to Cart” actions are visible.</td><td>Destination details were not verified; recreated PDP is a proposed experience.</td></tr>
+      <tr><td>Search · /wishlist · /cart</td><td>Search, wishlist and shopping-bag controls are visible in the global header.</td><td>Underlying search/account/cart state not verified on the live service; front-end demo interactions use browser storage.</td></tr>
+      <tr><td>Login / registration</td><td>Account icon is visible in the global header.</td><td>Public form and identity provider not verified; mock page explicitly does not save credentials.</td></tr>
+      <tr><td>Checkout / payment</td><td>Payment assurance claim is present in public gallery/footer.</td><td>Checkout, gateway and payment methods not verified; local demo never places an order or processes payment.</td></tr>
+      <tr><td>Order tracking · /orders</td><td>“Track Order” link is present in the customer-care footer.</td><td>Tracking system and lookup requirements not verified; prototype explains that the integration is not connected.</td></tr>
+      <tr><td>Blog · /blog</td><td>Blog link is visible in primary navigation.</td><td>Articles not inspected; sample editorial cards are proposed content, not copied originals.</td></tr>
+      <tr><td>Gallery · /gallery</td><td>Loaded; showroom and heritage gallery, boutique narrative, collection visuals and brand promises.</td><td>Observed content and assurance claims are attributed to the public site.</td></tr>
+      <tr><td>About · /about · Contact · /contact</td><td>Both links are visible. Footer exposes phone, email, Alandi/Pune address and store hours.</td><td>Route page content not independently verified; business contact details copied from the visible footer.</td></tr>
+      <tr><td>Shipping · /shipping-policy</td><td>Loaded; dispatch 2–3 working days, delivery 3–10 working days, coverage and delay caveat.</td><td>Observed text reproduced in the demo; final policy should be reconfirmed before launch.</td></tr>
+      <tr><td>Refund / Privacy / Terms</td><td>Customer-care links are visible in the footer.</td><td>Policy wording was not verified; demo labels these pages as placeholders/proposals, not legal advice.</td></tr>
+      <tr><td>Career · /career</td><td>Career link is visible under Quick Links.</td><td>Listings and application process not verified; prototype offers a clearly marked enquiry placeholder.</td></tr>
+      <tr><td>Admin dashboard</td><td>No public admin route was identified.</td><td>Entirely proposed; must be private, role-gated and audited before implementation.</td></tr>
+    </tbody></table>
+    <div class="notice"><b>Limitations:</b> the original site renders client-side. Direct-route inspection did not establish the complete behaviour of account, order or checkout flows. This report does not infer a private database, API contract, payment provider, hosting platform or operational process.</div>
+    <div class="page-number">04</div>
+  </section>
+
+  <section class="page">
+    <div class="running"><span>Phoolrani Saree · UX blueprint</span><span>04 — Sitemap & journey</span></div>
+    <p class="kicker">04 · Page structure</p><h2>Sitemap & customer journey</h2>
+    <div class="sitemap">
+      <div class="site-row"><div class="site-node primary">Home</div></div><div class="site-arrow">↓</div>
+      <div class="site-row"><div class="site-node">Products / Search</div><div class="site-node">Categories</div><div class="site-node">Blog</div><div class="site-node">Gallery</div><div class="site-node">About</div><div class="site-node">Contact</div></div>
+      <div class="site-arrow">↓</div>
+      <div class="site-row"><div class="site-node">Product detail</div><div class="site-node">Wishlist</div><div class="site-node">Shopping bag</div></div>
+      <div class="site-arrow">↓</div>
+      <div class="site-row"><div class="site-node primary">Checkout</div><div class="site-node">Order confirmation</div><div class="site-node">Order tracking</div></div>
+      <div class="site-arrow">↓</div>
+      <div class="site-row"><div class="site-node">Account / Sign in</div><div class="site-node">Customer dashboard</div><div class="site-node">Shipping / Refund / Privacy / Terms</div></div>
+      <div class="site-row" style="border-top:1px dashed #cdbfae;padding-top:9px"><div class="site-node primary">Proposed admin dashboard</div><div class="site-node">Catalog & stock</div><div class="site-node">Orders & fulfilment</div><div class="site-node">Content & reporting</div></div>
+    </div>
+    <div class="two-col" style="margin-top:15px">
+      <div class="card"><h3>Primary shopping journey</h3><div class="flow" style="flex-wrap:wrap"><div><b>Discover</b>Home / social</div><span class="arrow">→</span><div><b>Browse</b>Categories / search</div><span class="arrow">→</span><div><b>Evaluate</b>Product details</div><span class="arrow">→</span><div><b>Save</b>Wishlist / bag</div></div><div class="flow"><div><b>Checkout</b>Address / payment</div><span class="arrow">→</span><div><b>Confirm</b>Order receipt</div><span class="arrow">→</span><div><b>Fulfil</b>Updates / tracking</div></div></div>
+      <div class="card"><h3>Content & service routes</h3><ul><li>Blog and Gallery support discovery and brand confidence.</li><li>About and Contact establish trust and store visits.</li><li>Shipping, Refund, Privacy and Terms support informed purchase.</li><li>Track order links an existing customer to fulfilment support.</li><li>Admin is a proposed staff-only workflow, not publicly verified.</li></ul></div>
+    </div>
+    <div class="notice"><b>Observed vs inferred:</b> the site shell and public paths are observed. Search suggestions, account behaviour, order tracking behaviour, checkout details and admin are inferred/proposed flows; the current website's private logic cannot be established from public pages.</div>
+    <div class="page-number">05</div>
+  </section>
+
+  <section class="page">
+    <div class="running"><span>Phoolrani Saree · Wireframe sketches</span><span>05 — Discovery screens</span></div>
+    <p class="kicker">05 · Before the UI</p><h2>Low-fidelity wireframes · discovery</h2>
+    <p class="wire-note">The diagrams below are layout blueprints—not pixel specifications. Labels describe component order; spacing and visual polish are defined in the responsive implementation.</p>
+    <div class="wire-grid">
+      <div class="wire-card"><h3>01 · Homepage</h3><div class="wire"><i class="w-header"></i><i class="w-hero"></i><i class="w-row"></i><i class="w-block"></i><i class="w-products"></i><i class="w-footer"></i></div><div class="wire-caption"><span>Desktop-first, campaign-led</span><span>Hero → benefits → category → products</span></div></div>
+      <div class="wire-card"><h3>02 · Product listing</h3><div class="wire"><i class="w-header"></i><i class="w-block"></i><div class="w-columns"><i></i><i></i></div><i class="w-footer"></i></div><div class="wire-caption"><span>Filter rail + 4-up results</span><span>Mobile: collapsible filters</span></div></div>
+      <div class="wire-card"><h3>03 · Product details</h3><div class="wire"><i class="w-header"></i><div class="w-columns"><i></i><i></i></div><i class="w-row"></i><i class="w-footer"></i></div><div class="wire-caption"><span>Gallery left, buying details right</span><span>Mobile: stacked image / CTA</span></div></div>
+      <div class="wire-card"><h3>04 · Cart</h3><div class="wire"><i class="w-header"></i><i class="w-block"></i><i class="w-row"></i><i class="w-row"></i><i class="w-footer"></i></div><div class="wire-caption"><span>Line items + persistent total</span><span>Empty-cart recovery state</span></div></div>
+      <div class="wire-card"><h3>05 · Checkout</h3><div class="wire"><i class="w-header"></i><div class="w-columns"><i></i><i></i></div><i class="w-row"></i><i class="w-footer"></i></div><div class="wire-caption"><span>Address form + order summary</span><span>Validation and clear payment status</span></div></div>
+      <div class="wire-card"><h3>06 · Mobile homepage</h3><div class="wire" style="width:60%;margin:auto"><i class="w-header"></i><i class="w-hero"></i><i class="w-row"></i><i class="w-products"></i><i class="w-footer"></i></div><div class="wire-caption"><span>Compact nav / thumb-friendly actions</span><span>Single-column hero, 2-up products</span></div></div>
+    </div>
+    <div class="notice">Mobile targets: 360–430 CSS px; tablet 768 px; desktop ≥1024 px. Keep primary content within a 1200 px max width, maintain 44 px minimum touch targets and avoid horizontal scrolling.</div>
+    <div class="page-number">06</div>
+  </section>
+
+  <section class="page">
+    <div class="running"><span>Phoolrani Saree · Wireframe sketches</span><span>06 — Account & operations</span></div>
+    <p class="kicker">06 · Transaction & support screens</p><h2>Low-fidelity wireframes · service</h2>
+    <div class="wire-grid">
+      <div class="wire-card"><h3>07 · Login / registration</h3><div class="wire" style="width:70%;margin:auto"><i class="w-header"></i><i class="w-block"></i><i class="w-row"></i><i class="w-row"></i><i class="w-row"></i><i class="w-footer"></i></div><div class="wire-caption"><span>Email / OTP options</span><span>Accessible errors & recovery</span></div></div>
+      <div class="wire-card"><h3>08 · Customer dashboard</h3><div class="wire"><i class="w-header"></i><div class="w-columns"><i></i><i></i></div><i class="w-row"></i><i class="w-row"></i></div><div class="wire-caption"><span>Profile, orders, saved items</span><span>Privacy controls</span></div></div>
+      <div class="wire-card"><h3>09 · Order tracking</h3><div class="wire" style="width:80%;margin:auto"><i class="w-header"></i><i class="w-row"></i><i class="w-row"></i><i class="w-products"></i><i class="w-footer"></i></div><div class="wire-caption"><span>Order ref + email lookup</span><span>Clear status / support fallback</span></div></div>
+      <div class="wire-card"><h3>10 · Shipping policy</h3><div class="wire"><i class="w-header"></i><i class="w-hero"></i><i class="w-row"></i><i class="w-row"></i><i class="w-row"></i><i class="w-footer"></i></div><div class="wire-caption"><span>Plain-language timeline</span><span>Coverage, exceptions, support</span></div></div>
+      <div class="wire-card"><h3>11 · Admin dashboard (proposed)</h3><div class="wire"><i class="w-header"></i><i class="w-products"></i><i class="w-row"></i><i class="w-row"></i><i class="w-footer"></i></div><div class="wire-caption"><span>Role-gated KPIs, orders, inventory</span><span>Audit trail & status actions</span></div></div>
+      <div class="wire-card"><h3>Responsive behaviour</h3><div class="wire" style="width:60%;margin:auto"><i class="w-header"></i><i class="w-block"></i><i class="w-row"></i><i class="w-row"></i><i class="w-footer"></i></div><div class="wire-caption"><span>Stack columns; retain labels</span><span>Dialogs become full-height panels</span></div></div>
+    </div>
+    <h3 style="margin-top:13px">Development progression</h3>
+    <div class="stage-grid"><div class="stage"><b>01 · Initial sketch</b><span>Structure & user task</span></div><div class="stage"><b>02 · Wireframe</b><span>Responsive hierarchy</span></div><div class="stage"><b>03 · UI design</b><span>Brand, type, states</span></div><div class="stage"><b>04 · Frontend</b><span>Reusable interactions</span></div><div class="stage"><b>05 · Backend</b><span>APIs & integrations</span></div><div class="stage"><b>06 · Testing</b><span>Security, access, quality</span></div><div class="stage"><b>07 · Deploy</b><span>CI/CD, observability</span></div><div class="stage"><b>08 · Improve</b><span>Measure & iterate</span></div></div>
+    <p class="wire-note">The storefront demo implements the customer-facing visual system and local interactions. Production backend and payment flows are documented proposals only.</p>
+    <div class="page-number">07</div>
+  </section>
+
+  <section class="page">
+    <div class="running"><span>Phoolrani Saree · System design</span><span>07 — Complete architecture</span></div>
+    <p class="kicker">07 · Proposed production system</p><h2>Colour-coded system architecture</h2>
+    <svg class="arch" viewBox="0 0 750 720" role="img" aria-label="System architecture showing users, CDN, web application, API, backend services, PostgreSQL, Redis and external providers">
+      <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#75665f"/></marker><marker id="arrowRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b12450"/></marker></defs>
+      <rect x="14" y="12" width="722" height="694" rx="8" fill="#fffdfa"/>
+      <rect class="boundary" x="30" y="35" width="686" height="635" rx="12"/><text x="44" y="57" class="sub">CLOUD HOSTING / TRUST BOUNDARY</text>
+      <rect x="58" y="78" width="178" height="52" rx="7" fill="#f3e5c4" stroke="#c89a47"/><text x="82" y="101" class="label">Desktop & mobile users</text><text x="82" y="117" class="sub">Browser · HTTPS</text>
+      <rect x="291" y="78" width="170" height="52" rx="7" fill="#e4edff" stroke="#7093c7"/><text x="349" y="101" class="label">CDN / WAF</text><text x="315" y="117" class="sub">TLS · cache · edge rules</text>
+      <rect x="518" y="78" width="160" height="52" rx="7" fill="#e4edff" stroke="#7093c7"/><text x="562" y="101" class="label">Next.js storefront</text><text x="542" y="117" class="sub">SSR · static assets · SEO</text>
+      <path class="arrow" d="M237 104 H285"/><path class="arrow" d="M462 104 H512"/><path class="arrow" d="M598 132 V167 H376"/>
+      <rect x="255" y="169" width="244" height="49" rx="7" fill="#f4e2eb" stroke="#b65c7d"/><text x="325" y="191" class="label">Express REST API</text><text x="286" y="207" class="sub">Validation · rate limit · versioning</text>
+      <rect x="53" y="260" width="134" height="54" rx="6" fill="#eee7fa" stroke="#9878c0"/><text x="94" y="283" class="label">Auth</text><text x="69" y="300" class="sub">session · roles · MFA</text>
+      <rect x="211" y="260" width="145" height="54" rx="6" fill="#e5f1e7" stroke="#67a378"/><text x="247" y="283" class="label">Catalog</text><text x="226" y="300" class="sub">products · categories · SEO</text>
+      <rect x="381" y="260" width="145" height="54" rx="6" fill="#e5f1e7" stroke="#67a378"/><text x="417" y="283" class="label">Inventory</text><text x="397" y="300" class="sub">stock · reservation</text>
+      <rect x="551" y="260" width="136" height="54" rx="6" fill="#e5f1e7" stroke="#67a378"/><text x="585" y="283" class="label">Orders</text><text x="566" y="300" class="sub">cart · checkout · fulfilment</text>
+      <path class="arrow-secure" d="M330 218 V240 H120 V254"/><path class="arrow" d="M376 218 V254"/><path class="arrow" d="M392 218 V238 H453 V254"/><path class="arrow" d="M422 218 V232 H620 V254"/>
+      <rect x="53" y="345" width="134" height="54" rx="6" fill="#fce8d4" stroke="#d49354"/><text x="87" y="368" class="label">Payments</text><text x="69" y="385" class="sub">Razorpay hosted checkout</text>
+      <rect x="211" y="345" width="145" height="54" rx="6" fill="#fce8d4" stroke="#d49354"/><text x="250" y="368" class="label">Shipping</text><text x="227" y="385" class="sub">rates · labels · tracking</text>
+      <rect x="381" y="345" width="145" height="54" rx="6" fill="#fce8d4" stroke="#d49354"/><text x="416" y="368" class="label">Notifications</text><text x="397" y="385" class="sub">email · SMS / WhatsApp</text>
+      <rect x="551" y="345" width="136" height="54" rx="6" fill="#fce8d4" stroke="#d49354"/><text x="585" y="368" class="label">Media</text><text x="569" y="385" class="sub">S3-compatible / CDN</text>
+      <path class="arrow" d="M120 314 V339"/><path class="arrow" d="M284 314 V339"/><path class="arrow" d="M454 314 V339"/><path class="arrow" d="M619 314 V339"/>
+      <rect x="103" y="452" width="250" height="66" rx="7" fill="#dfeeff" stroke="#5784b7"/><text x="165" y="476" class="label">PostgreSQL · Prisma</text><text x="127" y="496" class="sub">customers · products · orders · payments · audit</text>
+      <rect x="397" y="452" width="210" height="66" rx="7" fill="#ffefcf" stroke="#c89a47"/><text x="466" y="476" class="label">Redis (optional)</text><text x="418" y="496" class="sub">cache · rate limits · short-lived sessions</text>
+      <path class="arrow" d="M120 399 V426 H228 V446"/><path class="arrow" d="M284 399 V446"/><path class="arrow" d="M454 399 V426 H311 V446"/><path class="arrow" d="M619 399 V426 H331 V446"/><path class="arrow" d="M450 314 V429 H500 V446"/>
+      <rect x="57" y="557" width="190" height="58" rx="7" fill="#fff0e8" stroke="#dc8d60"/><text x="97" y="580" class="label">Razorpay</text><text x="72" y="597" class="sub">hosted payment page · webhooks</text>
+      <rect x="279" y="557" width="190" height="58" rx="7" fill="#fff0e8" stroke="#dc8d60"/><text x="325" y="580" class="label">Courier provider</text><text x="298" y="597" class="sub">shipment · tracking API</text>
+      <rect x="500" y="557" width="190" height="58" rx="7" fill="#fff0e8" stroke="#dc8d60"/><text x="550" y="580" class="label">Email provider</text><text x="519" y="597" class="sub">transactional templates</text>
+      <path class="arrow-secure" d="M119 399 V545"/><path class="arrow-secure" d="M284 399 V540 H374 V551"/><path class="arrow-secure" d="M454 399 V529 H594 V551"/>
+      <rect x="65" y="635" width="620" height="24" rx="4" fill="#2c2425"/><text x="174" y="651" style="fill:#fff;font-size:10px;font-weight:bold">Admin console · role-gated · MFA · audit log · monitoring / alerts</text>
+    </svg>
+    <div class="legend"><span style="--x:#e4edff">Presentation / edge</span><span>Application & domain services</span><span>Data layer</span><span>External providers</span><span>Dashed red = signed / restricted integration</span></div>
+    <div class="page-number">08</div>
+  </section>
+
+  <section class="page">
+    <div class="running"><span>Phoolrani Saree · Backend design</span><span>08 — Request lifecycle</span></div>
+    <p class="kicker">08 · From click to confirmation</p><h2>Backend layers & request lifecycle</h2>
+    <div class="layer"><b>Presentation</b><div>Next.js storefront / admin console · responsive views, browser validation, accessible feedback. Never trust a client-supplied total, role or stock count.</div></div>
+    <div class="layer"><b>Edge & entry</b><div>CDN / WAF → Express REST API · TLS, request IDs, size limits, CORS allowlist, rate limits and versioned endpoints.</div></div>
+    <div class="layer"><b>Application</b><div>Use cases coordinate catalog, identity, cart, pricing, checkout, order state, refunds, fulfilment and notification jobs.</div></div>
+    <div class="layer"><b>Business rules</b><div>Domain services enforce price, stock reservation, coupon, shipping eligibility, idempotency, role and state-transition rules.</div></div>
+    <div class="layer"><b>Data access</b><div>Typed Prisma repositories and explicit transactions. Parameterized queries; optimistic concurrency or row locks for limited stock.</div></div>
+    <div class="layer"><b>Persistence</b><div>PostgreSQL as source of truth. Redis is optional, disposable acceleration—not an authority for price, payment or inventory.</div></div>
+    <h3 style="margin-top:16px">Checkout request: safe server-authoritative flow</h3>
+    <div class="flow"><div><b>1 · Customer action</b>Confirm bag</div><span class="arrow">→</span><div><b>2 · Frontend</b>POST checkout</div><span class="arrow">→</span><div><b>3 · API entry</b>Auth / rate limit</div><span class="arrow">→</span><div><b>4 · Validate</b>Schema + ownership</div></div>
+    <div class="flow"><div><b>5 · Domain</b>Reprice & reserve</div><span class="arrow">→</span><div><b>6 · Database</b>Atomic order draft</div><span class="arrow">→</span><div><b>7 · Payment</b>Provider order ID</div><span class="arrow">→</span><div><b>8 · Response</b>Hosted payment session</div></div>
+    <div class="flow"><div><b>9 · Provider webhook</b>Verify signature</div><span class="arrow">→</span><div><b>10 · Idempotency</b>Deduplicate event</div><span class="arrow">→</span><div><b>11 · Finalize</b>Commit order / stock</div><span class="arrow">→</span><div><b>12 · Notify</b>Receipt + UI status</div></div>
+    <div class="two-col" style="margin-top:17px">
+      <div class="card"><h3>Errors & resilience</h3><ul><li>Use stable error codes and safe client messages; keep stack traces server-side.</li><li>Idempotency keys protect retries; webhook inbox prevents duplicate fulfilment.</li><li>Outbox/queue for email and shipping side effects after commit.</li><li>Timeouts and bounded retries; dead-letter and alert on exhausted jobs.</li></ul></div>
+      <div class="card"><h3>REST surface · proposed</h3><ul><li><code>GET /v1/products</code>, <code>/v1/categories</code>, <code>/v1/products/:slug</code></li><li><code>/v1/auth/*</code>, <code>/v1/cart</code>, <code>/v1/wishlist</code></li><li><code>POST /v1/checkout</code>, <code>GET /v1/orders/:id</code></li><li><code>/v1/admin/products</code>, <code>/v1/admin/inventory</code>, <code>/v1/admin/reports</code></li></ul></div>
+    </div>
+    <div class="page-number">09</div>
+  </section>
+
+  <section class="page">
+    <div class="running"><span>Phoolrani Saree · Technology & data</span><span>09 — Stack & model</span></div>
+    <p class="kicker">09 · Implementation choices</p><h2>Technology, modules & data model</h2>
+    <table class="table"><thead><tr><th>Technology</th><th>Responsibility</th><th>Reason / boundary</th></tr></thead><tbody>
+      <tr><td>Next.js + React + TypeScript</td><td>Storefront, server rendering, admin UI</td><td>SEO-friendly product pages, typed reusable UI; browsers never receive privileged secrets.</td></tr>
+      <tr><td>Tailwind CSS + Lucide + Motion (selective)</td><td>Consistent styling, icons, restrained transitions</td><td>Use tokens and accessible states; honor reduced motion. Current runnable demo uses plain HTML/CSS/JS because Node tooling is absent.</td></tr>
+      <tr><td>Node.js + Express + TypeScript</td><td>REST API, domain workflows, webhook endpoints</td><td>Separate backend deployment; strict validation, rate limiting, structured errors.</td></tr>
+      <tr><td>PostgreSQL + Prisma</td><td>Source of truth and typed data access</td><td>ACID transactions for orders, inventory, payment references and audit history.</td></tr>
+      <tr><td>Redis (optional)</td><td>Cache, ephemeral sessions / job coordination</td><td>Only after measured need; never replace relational order/payment truth.</td></tr>
+      <tr><td>S3-compatible media + CDN</td><td>Product images, transformations, delivery</td><td>Private upload signing for staff; public optimized derivatives with dimensions and alt text.</td></tr>
+      <tr><td>Razorpay test mode</td><td>Hosted payment checkout + verified webhooks</td><td>Keep keys server-side; use test credentials only until approval and compliance checks.</td></tr>
+      <tr><td>Mail provider · Docker · GitHub Actions</td><td>Receipts / OTP · reproducible runtime · CI/CD</td><td>Secrets from managed environment; build, test, scan, migrate safely and deploy with rollback.</td></tr>
+    </tbody></table>
+    <h3 style="margin-top:14px">Core relational model · proposed</h3>
+    <div class="two-col">
+      <div class="card"><p><b>Customer</b> 1—* Address<br><b>Customer</b> 1—* Order<br><b>Category</b> 1—* Product<br><b>Product</b> 1—* ProductImage<br><b>Product</b> 1—1 Inventory (or per-variant stock)</p></div>
+      <div class="card"><p><b>Cart</b> 1—* CartItem<br><b>Order</b> 1—* OrderItem<br><b>Order</b> 1—* PaymentAttempt<br><b>Order</b> 1—* ShipmentEvent<br><b>Customer</b> *—* Product via WishlistItem / Review</p></div>
+    </div>
+    <div class="notice"><b>Important schema choices:</b> store INR in integer paise; snapshot product name / SKU / unit price into order items; use unique provider IDs, webhook event IDs and idempotency keys; model order and payment states separately; keep an append-only admin audit record.</div>
+    <h3>Module boundaries</h3>
+    <p class="small">Auth & roles · customers · catalog/categories · inventory · cart/wishlist · coupons · orders · payments · shipping · reviews · notifications · editorial/blog · admin · reporting/analytics. Keep payment, stock and order transitions server-authoritative.</p>
+    <div class="page-number">10</div>
+  </section>
+
+  <section class="page">
+    <div class="running"><span>Phoolrani Saree · Delivery & assurance</span><span>10 — Security / operations</span></div>
+    <p class="kicker">10 · Production readiness</p><h2>Security, deployment & quality strategy</h2>
+    <div class="two-col">
+      <div class="card"><h3>Identity & application security</h3><ul><li>Argon2id or a managed identity provider; secure HttpOnly, SameSite cookies; CSRF controls.</li><li>Role-based authorization on every admin and order endpoint; MFA for staff; least privilege.</li><li>Server-side Zod/Joi validation; output encoding; parameterized ORM access; restrictive CSP.</li><li>Rate-limit login, search and checkout; detect credential abuse without exposing account existence.</li><li>Never store card numbers/CVV; use hosted provider payment and verify webhook signatures.</li></ul></div>
+      <div class="card"><h3>Privacy & operational security</h3><ul><li>Secrets in managed secret store / environment; rotate keys; redact PII from logs.</li><li>Encrypt in transit and at rest; scoped media upload URLs; dependency and image scanning.</li><li>Retention, access, deletion and consent flows defined with the business and counsel.</li><li>Daily encrypted backups; restoration drills; recovery objectives documented.</li><li>Audit administrative changes and payment/order state transitions.</li></ul></div>
+      <div class="card"><h3>CI/CD & hosting</h3><ul><li>GitHub Actions: lint → type-check → unit/integration → dependency scan → build.</li><li>Preview deploy on pull request; protected main; environment-scoped credentials.</li><li>Docker API; managed PostgreSQL; CDN/WAF at edge; object storage for media.</li><li>Forward-only, reviewed migrations; post-deploy health check and rollback plan.</li></ul></div>
+      <div class="card"><h3>Observability & support</h3><ul><li>Structured logs with correlation/request ID; redact customer data.</li><li>Metrics: error rate, latency, checkout conversion, payment declines, low-stock, webhook lag.</li><li>Alerts for API health, DB saturation, queue backlog, failed payments and backup drift.</li><li>Trace key workflows; document incident response and customer-support escalation.</li></ul></div>
+    </div>
+    <h3 style="margin-top:16px">Quality gates</h3>
+    <div class="three-col"><div class="card"><h3>Functional</h3><p>Search/filter/sort; cart and inventory edges; order transitions; coupon boundaries; payment retries and idempotency.</p></div><div class="card"><h3>Inclusive</h3><p>WCAG 2.2 AA checks, keyboard-only journey, screen-reader labels, contrast and reduced motion.</p></div><div class="card"><h3>Performance</h3><p>Core Web Vitals budget; optimized image derivatives; cache policy; load and failure tests at expected peaks.</p></div></div>
+    <div class="notice"><b>Data boundary of this delivered demo:</b> cart and wishlist persist in browser localStorage only. Checkout, login and contact forms are demonstrations and submit no data. No API, database, Redis, payment gateway or customer account is deployed by this prototype.</div>
+    <div class="page-number">11</div>
+  </section>
+
+  <section class="page">
+    <div class="running"><span>Phoolrani Saree · Delivery plan</span><span>11 — Improvements & scope</span></div>
+    <p class="kicker">11 · What to do next</p><h2>Opportunities, priorities & handover</h2>
+    <table class="table"><thead><tr><th>Priority</th><th>Workstream</th><th>Outcome / acceptance signal</th><th>Evidence status</th></tr></thead><tbody>
+      <tr><td>1 · Trust</td><td>Confirm policy copy, return window, payment methods, delivery serviceability and inventory accuracy.</td><td>Business-approved policies; no conflicting promises in UI/checkout.</td><td>Business input required</td></tr>
+      <tr><td>2 · Commerce</td><td>Implement API, schema, customer/cart/stock/order workflows, payment sandbox and webhook verification.</td><td>Tests prove a duplicate webhook cannot double-charge or fulfil; stock cannot oversell.</td><td>Proposed architecture</td></tr>
+      <tr><td>3 · Product</td><td>Real catalog, textile attributes, accurate photography, size/fabric/care details, variant stock.</td><td>Search/filter coverage; no placeholder imagery or ambiguous SKU.</td><td>Catalog supplied by business</td></tr>
+      <tr><td>4 · Experience</td><td>Customer accounts, order status, returns flow, reviews, accessible navigation and checkout.</td><td>Keyboard and mobile purchase journey succeeds; clear errors and support path.</td><td>Inferred improvement</td></tr>
+      <tr><td>5 · Growth</td><td>SEO metadata/schema, editorial CMS, merchandising controls, privacy/consent and analytics.</td><td>Search indexing, conversion funnel and retention metrics measured lawfully.</td><td>Proposed improvement</td></tr>
+      <tr><td>6 · Operate</td><td>Role-gated admin, stock alerts, shipment integration, support playbook, backups and monitoring.</td><td>Staff can fulfil/refund with audited actions and tested recovery.</td><td>Proposed improvement</td></tr>
+    </tbody></table>
+    <h3 style="margin-top:18px">What is included in this workspace</h3>
+    <div class="two-col">
+      <div class="card"><h3>Runnable storefront prototype</h3><ul><li>Premium responsive homepage, categories, collections and product detail.</li><li>Search, category/price/collection filters and price sorting.</li><li>Browser-persisted wishlist and cart; quantity controls; empty states.</li><li>Checkout demo, contact, login and tracking forms with explicit non-production messaging.</li><li>About, gallery, journal, contact, career and legal routes; proposed admin view.</li></ul></div>
+      <div class="card"><h3>Known limitations & launch checklist</h3><ul><li>Static HTML/CSS/JS selected because Node.js is unavailable in this environment.</li><li>External reference/product imagery needs business-approved production assets and rights checks.</li><li>Replace demo catalog and placeholder legal copy with approved business data.</li><li>Implement backend/payment/integrations and real error/loading states before accepting orders.</li><li>Run device, accessibility, SEO, security and performance testing; configure hosting and domain.</li></ul></div>
+    </div>
+    <div class="notice"><b>Client handover:</b> start with <code>index.html</code> (storefront) and <code>system-blueprint.html</code> (this document). The browser can print this blueprint to A4 PDF via “Print / Save as PDF”. The implementation is a polished, interactive prototype—not a production commerce deployment.</div>
+    <div class="page-number">12</div>
+  </section>
+</body>
+</html>

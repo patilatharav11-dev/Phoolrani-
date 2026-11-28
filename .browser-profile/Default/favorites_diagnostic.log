@@ -1,0 +1,17 @@
+2026-11-28 17:33:51.100: [INFO] CurrentProfilePath: D:\project\.browser-profile\Default
+2026-11-28 17:33:51.100: [INFO] Profiles total count: 1
+2026-11-28 17:33:51.100: [INFO] Profile: name=Profile 1 path=D:\project\.browser-profile\Default lastActive=2026-11-28T17:33:51.068Z
+2026-11-28 17:33:51.100: [INFO] LastUsedProfileDir: D:\project\.browser-profile\Default
+2026-11-28 17:33:51.100: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=D:\project\.browser-profile\Default lastActive=2026-11-28T17:33:51.068Z
+2026-11-28 17:33:51.101: [INFO] OnDoneLoading sync enabled: 0
+2026-11-28 17:33:51.101: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-28 17:33:51.101: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-28 17:33:51.101: [INFO] BookmarksSnapshot Startup total=1 bar=1 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-28 17:33:51.109: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-28 17:33:51.435: [INFO] VisibilityChanged: 0
+2026-11-28 17:33:54.120: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-28 17:33:54.128: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-28 17:33:54.131: [INFO] Primary account changed.
+2026-11-28 17:33:54.131: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-11-28 17:33:54.148: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-28 17:33:54.438: [INFO] BookmarksSnapshot Shutdown total=1 bar=1 other=0 mobile=0 showBar=0 showBarNTP=1

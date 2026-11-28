@@ -1,0 +1,18 @@
+2026-11-28 17:37:42.939: [INFO] CurrentProfilePath: D:\project\.pdf-profile\Default
+2026-11-28 17:37:42.939: [INFO] Profiles total count: 1
+2026-11-28 17:37:42.939: [INFO] Profile: name=Profile 1 path=D:\project\.pdf-profile\Default lastActive=2026-11-28T17:37:42.919Z
+2026-11-28 17:37:42.939: [INFO] LastUsedProfileDir: D:\project\.pdf-profile\Default
+2026-11-28 17:37:42.939: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=D:\project\.pdf-profile\Default lastActive=2026-11-28T17:37:42.919Z
+2026-11-28 17:37:42.939: [INFO] OnDoneLoading sync enabled: 0
+2026-11-28 17:37:42.939: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-28 17:37:42.939: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-28 17:37:42.939: [INFO] BookmarksSnapshot Startup total=1 bar=1 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-28 17:37:42.942: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-28 17:37:43.179: [INFO] VisibilityChanged: 0
+2026-11-28 17:37:44.151: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-28 17:37:44.156: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-28 17:37:44.159: [INFO] Primary account changed.
+2026-11-28 17:37:44.159: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-11-28 17:37:44.172: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-28 17:37:44.194: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-28 17:37:46.453: [INFO] BookmarksSnapshot Shutdown total=1 bar=1 other=0 mobile=0 showBar=0 showBarNTP=1
